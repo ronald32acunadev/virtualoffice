@@ -4,4 +4,3 @@ dist/
 *.sqlite-*
 .codegraph/
 .atl/
-.context/
