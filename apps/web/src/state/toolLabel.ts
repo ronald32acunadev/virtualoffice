@@ -24,6 +24,11 @@ function shorten(text: string): string {
   return oneLine.length > MAX_DETAIL ? `${oneLine.slice(0, MAX_DETAIL - 1)}…` : oneLine;
 }
 
+/** Returns whether a tool call name refers to a skill invocation. */
+export function isSkillToolCall(toolName: string | null): boolean {
+  return toolName === "Skill";
+}
+
 /** One-line, human-readable label for a tool call, for example "Ran `npm test`". */
 export function buildToolLabel(toolName: string | null, content: string): string {
   const name = toolName ?? "tool";
@@ -55,6 +60,8 @@ export function buildToolLabel(toolName: string | null, content: string): string
       return withDetail("Delegated", field(input, "description"));
     case "TodoWrite":
       return "Updated the to-do list";
+    case "Skill":
+      return withDetail("Used skill", field(input, "skill", "name"));
     default:
       return generic;
   }

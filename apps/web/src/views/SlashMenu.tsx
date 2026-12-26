@@ -48,7 +48,7 @@ export function SlashMenu({ open, entry, matches, activeIndex, listId, onHover, 
                 ref={active ? (activeRef as never) : undefined}
                 role="option"
                 aria-selected={active}
-                className={`menu-item${active ? " is-active" : ""}`}
+                className={`menu-item${active ? " is-active" : ""}${kind === "skill" ? " is-skill" : ""}`}
                 onMouseEnter={() => onHover(index)}
                 onMouseDown={(e) => {
                   e.preventDefault(); // keep focus in the message box

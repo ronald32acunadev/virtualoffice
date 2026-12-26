@@ -8,6 +8,7 @@ import {
   insertSkillAtStart,
   menuKeyAction,
   moveIndex,
+  parseLeadingSkillInvocation,
   slashQuery,
 } from "./slashMenu";
 
@@ -122,5 +123,39 @@ describe("US-04 / AC-02 toolbox insertion", () => {
   it("prepends to existing text and replaces an existing leading command", () => {
     expect(insertSkillAtStart("fix the bug", "chained-pr").text).toBe("/chained-pr fix the bug");
     expect(insertSkillAtStart("/old args", "chained-pr").text).toBe("/chained-pr args");
+  });
+});
+
+describe("US-02 / AC-03 leading skill invocation parsing", () => {
+  it("parses a leading slash skill with arguments, newlines, or plugin namespace", () => {
+    expect(parseLeadingSkillInvocation("/judgment-day review src/app.ts")).toEqual({
+      command: "/judgment-day",
+      name: "judgment-day",
+      rest: " review src/app.ts",
+    });
+    expect(parseLeadingSkillInvocation("/pumba-hosted-only")).toEqual({
+      command: "/pumba-hosted-only",
+      name: "pumba-hosted-only",
+      rest: "",
+    });
+    expect(parseLeadingSkillInvocation("/superpowers:brainstorming plan auth")).toEqual({
+      command: "/superpowers:brainstorming",
+      name: "superpowers:brainstorming",
+      rest: " plan auth",
+    });
+    expect(parseLeadingSkillInvocation("/pumba-hosted-only\nsecond line")).toEqual({
+      command: "/pumba-hosted-only",
+      name: "pumba-hosted-only",
+      rest: "\nsecond line",
+    });
+  });
+
+  it("returns null for plain text, bare slash, leading whitespace, or filesystem paths", () => {
+    expect(parseLeadingSkillInvocation("hello /judgment-day")).toBeNull();
+    expect(parseLeadingSkillInvocation("")).toBeNull();
+    expect(parseLeadingSkillInvocation("/")).toBeNull();
+    expect(parseLeadingSkillInvocation("/   args")).toBeNull();
+    expect(parseLeadingSkillInvocation("  /judgment-day args")).toBeNull();
+    expect(parseLeadingSkillInvocation("/usr/bin/node script.js")).toBeNull();
   });
 });

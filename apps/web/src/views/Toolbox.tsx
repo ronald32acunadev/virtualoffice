@@ -91,7 +91,7 @@ export function Toolbox({ employeeId, onInsertSkill, onInsertPrompt }: Props) {
       <li key={c.name}>
         <button
           type="button"
-          className="tool-item"
+          className={`tool-item${kind === "skill" ? " is-skill" : ""}`}
           onClick={() => {
             onInsertSkill(c.name);
             setOpen(false);
@@ -102,7 +102,7 @@ export function Toolbox({ employeeId, onInsertSkill, onInsertPrompt }: Props) {
           </span>
           <span className="menu-main">
             <span className="menu-name">
-              /{displayName}
+              <span className="menu-command">/{displayName}</span>
               {c.argumentHint ? <span className="menu-hint">{c.argumentHint}</span> : null}
             </span>
             <span className="menu-desc">{c.description}</span>
@@ -218,7 +218,7 @@ export function Toolbox({ employeeId, onInsertSkill, onInsertPrompt }: Props) {
     body = (
       <ul className="tool-list">
         {skills.length > 0 && (
-          <li className="toolbox-group">
+          <li className="toolbox-group toolbox-group-skills">
             <div className="toolbox-group-head">
               <span>Skills</span>
               <span className="toolbox-count">{skills.length}</span>
