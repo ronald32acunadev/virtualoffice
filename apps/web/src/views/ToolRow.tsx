@@ -4,7 +4,8 @@ import remarkGfm from "remark-gfm";
 import { getToken } from "../api/client";
 import type { MessageAttachment } from "../api/types";
 import type { TimelineItem } from "../state/timeline";
-import { buildToolLabel, splitLabel } from "../state/toolLabel";
+import { parseLeadingSkillInvocation } from "../state/slashMenu";
+import { buildToolLabel, isSkillToolCall, splitLabel } from "../state/toolLabel";
 import { buildAuthenticatedAttachmentUrl, formatFileSize, isPlayableAudioMime, isPreviewableImageMime } from "../state/attachments";
 
 function prettyInput(content: string): string {
@@ -78,9 +79,10 @@ export function RichMarkdown({ content }: { content: string }) {
 export function ToolRow({ item }: { item: TimelineItem }) {
   const { message, result, children } = item;
   const orphanResult = message.kind === "tool_result";
+  const skillCall = !orphanResult && isSkillToolCall(message.toolName);
   const label = orphanResult ? "Tool result" : buildToolLabel(message.toolName, message.content);
   return (
-    <div className="tool-row">
+    <div className={`tool-row${skillCall ? " tool-row-skill" : ""}`}>
       <details>
         <summary>
           <Label text={label} />
@@ -123,6 +125,7 @@ export function TextBubble({ item }: { item: TimelineItem }) {
   switch (message.kind) {
     case "user_text": {
       const atts = message.attachments;
+      const invocation = parseLeadingSkillInvocation(message.content);
       return (
         <div className="bubble bubble-user">
           {atts && atts.length > 0 ? (
@@ -170,7 +173,18 @@ export function TextBubble({ item }: { item: TimelineItem }) {
               })}
             </div>
           ) : null}
-          {message.content !== "" ? <p>{message.content}</p> : null}
+          {message.content !== "" ? (
+            <p>
+              {invocation ? (
+                <>
+                  <span className="skill-call-chip">{invocation.command}</span>
+                  {invocation.rest}
+                </>
+              ) : (
+                message.content
+              )}
+            </p>
+          ) : null}
           {preview ? (
             <div
               className="attachment-lightbox"

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Message } from "../api/types";
 import { buildTimeline } from "./timeline";
-import { buildToolLabel, splitLabel } from "./toolLabel";
+import { buildToolLabel, isSkillToolCall, splitLabel } from "./toolLabel";
 
 describe("buildToolLabel", () => {
   it("US-03 / AC-03: labels common tools", () => {
@@ -31,6 +31,15 @@ describe("buildToolLabel", () => {
       { text: "Ran ", code: false },
       { text: "npm test", code: true },
     ]);
+  });
+
+  it("US-02 / AC-03: formats Skill tool calls and identifies them", () => {
+    expect(buildToolLabel("Skill", JSON.stringify({ skill: "pumba-hosted-only" }))).toBe("Used skill `pumba-hosted-only`");
+    expect(buildToolLabel("Skill", JSON.stringify({ name: "judgment-day" }))).toBe("Used skill `judgment-day`");
+    expect(buildToolLabel("Skill", JSON.stringify({ skill: "   " }))).toBe("Used Skill");
+    expect(isSkillToolCall("Skill")).toBe(true);
+    expect(isSkillToolCall("Bash")).toBe(false);
+    expect(isSkillToolCall(null)).toBe(false);
   });
 });
 

@@ -24,6 +24,17 @@ export function slashQuery(text: string, caret: number): string | null {
   return text.slice(1, end);
 }
 
+export type SkillInvocation = { command: string; name: string; rest: string };
+
+/** Leading `/skill` token when the text begins with a slash command name; otherwise null. */
+export function parseLeadingSkillInvocation(text: string): SkillInvocation | null {
+  if (!text.startsWith("/")) return null;
+  const end = firstWordEnd(text);
+  const name = text.slice(1, end);
+  if (name === "" || name.includes("/")) return null;
+  return { command: `/${name}`, name, rest: text.slice(end) };
+}
+
 export type CommandMatch = {
   command: SlashCommand;
   /** Which text matched: the command name or one of its aliases. */
