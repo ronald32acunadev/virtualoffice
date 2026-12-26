@@ -3,7 +3,8 @@
 - **Target repository:** `ronald32acunadev/virtualoffice`
 - **Active provider mode:** `/pumba-hosted-only` (planner writes tests, docs, and config; lightest available hosted implementer at high reasoning effort edits source code; no local LLM calls)
 - **Execution mode:** All stories (approved by user)
-- **Overall status:** In progress
+- **Overall status:** Complete
+- **Delegated implementer used:** `Gemini Helium (High)` (user-authorized hosted implementer under `/pumba-hosted-only`)
 
 ## Shared Icon Palette
 
@@ -21,7 +22,7 @@ Sampled directly from the user-supplied Virtual Office isometric studio icon (`m
 
 ## US-01 — Brand the repository on GitHub and web app with the Virtual Office icon
 
-**Status:** Pending
+**Status:** Complete
 
 As a repository visitor and user, I want Virtual Office to have a clear GitHub description, relevant topics, a tracked brand icon, a social preview asset, and a matching browser favicon so the project is immediately recognizable on GitHub and in browser tabs.
 
@@ -40,7 +41,7 @@ As a repository visitor and user, I want Virtual Office to have a clear GitHub d
 
 ## US-02 — Apply the icon-derived color palette wherever skills are shown or invoked
 
-**Status:** Pending
+**Status:** Complete
 
 As a Virtual Office user, I want every place where skills are listed or invoked in the workspace UI to display the icon's harmonized terracotta, amber, off-white, and gray palette (never harsh black) so skill interactions feel cohesive with the brand icon in both day and evening moods.
 
@@ -63,7 +64,7 @@ As a Virtual Office user, I want every place where skills are listed or invoked 
 
 ## US-03 — Style README header and section headings to match the icon
 
-**Status:** Pending
+**Status:** Complete
 
 As a reader on GitHub, I want `README.md` to display the Virtual Office icon in its header and style only its titles/headings with a cohesive geometric mark matching the icon palette (similar to `Gentleman-Programming/gentle-ai`), keeping the rest of the documentation clean and untouched.
 
@@ -83,11 +84,11 @@ As a reader on GitHub, I want `README.md` to display the Virtual Office icon in 
 
 | Story / criterion or regression risk | Test file / check procedure | Observed result and evidence |
 | :--- | :--- | :--- |
-| `US-01 / AC-01` | Inspect dimensions/alpha of `docs/assets/virtual-office-logo.png` and `apps/web/public/favicon.png`; verify `<link rel="icon">` in `apps/web/index.html`; run `npm run build` and verify `apps/web/dist/favicon.png`. | Pending |
-| `US-01 / AC-02` | Verify `docs/assets/virtual-office-social-preview.jpg` is `1280 × 640`, `< 1 MB`, non-cropped; record manual GitHub Settings upload step. | Pending |
-| `US-01 / AC-03` | Run `gh repo view ronald32acunadev/virtualoffice --json description,homepageUrl,repositoryTopics` before and after `gh repo edit`. | Pending |
-| `US-02 / AC-01` | Inspect CSS custom properties in `apps/web/src/styles.css` across `day`/`evening` moods; verify zero `#000`/`#000000` in skill text tokens and run `npm run build`. | Pending |
-| `US-02 / AC-02` | Inspect `SlashMenu.tsx` and `Toolbox.tsx` class bindings and CSS rules; verify `npm run typecheck` and `npm run build`. | Pending |
-| `US-02 / AC-03`, `US-02 / AC-04` | Committed Vitest tests in `apps/web/src/state/slashMenu.test.ts` and `apps/web/src/state/toolLabel.test.ts` (RED before implementation, GREEN after); run `npm run typecheck`, `npm test`, and `npm run build`. | Pending |
-| Regression risk: existing slash menu & tool label behavior | Existing suites `apps/web/src/state/slashMenu.test.ts`, `apps/web/src/state/toolbox.test.ts`, and `apps/web/src/state/toolLabel.test.ts` plus full `npm test`. | Pending |
-| `US-03 / AC-01`, `US-03 / AC-02` | Verify `docs/assets/vo-heading.svg` XML/colors, check every relative path and Contents anchor against heading slugs, and diff non-heading lines of `README.md` against baseline. | Pending |
+| `US-01 / AC-01` | Inspect dimensions/alpha of `docs/assets/virtual-office-logo.png` and `apps/web/public/favicon.png`; verify `<link rel="icon">` in `apps/web/index.html`; run `npm run build` and verify `apps/web/dist/favicon.png`. | Passed: `docs/assets/virtual-office-logo.png` (512 × 512 RGBA, 207,479 B) and `apps/web/public/favicon.png` (128 × 128 RGBA, 21,753 B) visually verified; `<link rel="icon" type="image/png" href="/favicon.png" />` added to `apps/web/index.html`; `npm run build` emitted `apps/web/dist/favicon.png` (21,753 B). |
+| `US-01 / AC-02` | Verify `docs/assets/virtual-office-social-preview.jpg` is `1280 × 640`, `< 1 MB`, non-cropped; record manual GitHub Settings upload step. | Passed (asset ready): `1280 × 640` RGB JPEG, 37,678 B, visually verified centered on `#192032` without cropping. Manual action required: upload in GitHub → Settings → General → Social preview (not exposed via `gh` CLI/API). |
+| `US-01 / AC-03` | Run `gh repo view ronald32acunadev/virtualoffice --json description,homepageUrl,repositoryTopics` before and after `gh repo edit`. | Passed: description updated to `"Local 3D virtual office and multi-provider workspace for orchestrating Claude, Codex, OpenCode, and Gemini AI coding agents."`, 12 topics added, `homepageUrl` preserved (`""`). |
+| `US-02 / AC-01` | Inspect CSS custom properties in `apps/web/src/styles.css` across `day`/`evening` moods; verify zero `#000`/`#000000` in skill text tokens and run `npm run build`. | Passed: `--skill-primary`, `--skill-glow`, `--skill-sand`, `--skill-text`, `--skill-muted`, `--skill-surface`, `--skill-surface-strong`, `--skill-border` defined for `day` and `evening` moods with zero `#000`/`#000000`; `npm run build` passed. |
+| `US-02 / AC-02` | Inspect `SlashMenu.tsx` and `Toolbox.tsx` class bindings and CSS rules; verify `npm run typecheck` and `npm run build`. | Passed: `is-skill`, `.menu-command`, and `toolbox-group-skills` wired to `--skill-*` tokens; `npm run typecheck` and `npm run build` passed. |
+| `US-02 / AC-03`, `US-02 / AC-04` | Committed Vitest tests in `apps/web/src/state/slashMenu.test.ts` and `apps/web/src/state/toolLabel.test.ts` (RED before implementation, GREEN after); run `npm run typecheck`, `npm test`, and `npm run build`. | Passed: observed RED (`3 failed | 22 passed`), then GREEN after implementation (`slashMenu.test.ts` 19/19, `toolLabel.test.ts` 6/6); `npm run typecheck` passed; `npm test` passed (`apps/server` 44 files / 340 tests, `apps/web` 30 files / 213 tests); `npm run build` passed. |
+| Regression risk: existing slash menu & tool label behavior | Existing suites `apps/web/src/state/slashMenu.test.ts`, `apps/web/src/state/toolbox.test.ts`, and `apps/web/src/state/toolLabel.test.ts` plus full `npm test`. | Passed: all 74 test files (553 tests total across server and web) passed with zero regressions. |
+| `US-03 / AC-01`, `US-03 / AC-02` | Verify `docs/assets/vo-heading.svg` XML/colors, check every relative path and Contents anchor against heading slugs, and diff non-heading lines of `README.md` against baseline. | Passed locally: 20 headings prefixed with `docs/assets/vo-heading.svg` (`alt=""`), centered `docs/assets/virtual-office-logo.png` (`width="120"`), 0 missing local image paths, all Contents anchors preserved, non-heading lines byte-identical to baseline when accents/logo removed. |

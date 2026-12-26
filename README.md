@@ -1,6 +1,8 @@
 <div align="center">
 
-# Virtual Office
+<img src="docs/assets/virtual-office-logo.png" alt="Virtual Office isometric studio logo" width="120">
+
+# <img src="docs/assets/vo-heading.svg" alt="" width="36">Virtual Office
 
 *A local 3D virtual office and multi-provider workspace for orchestrating AI coding agents.*
 
@@ -10,7 +12,7 @@
 
 Virtual Office (`virtualoffice`) is a local-first TypeScript web application that turns AI coding sessions into an interactive 3D studio and multi-agent control room. Instead of juggling separate terminal tabs across Claude, Codex, OpenCode, and Gemini/Antigravity, developers can hire specialist agents, review tool approvals, share attachments or voice recordings, open embedded CLI terminals, and watch live tool activity from one browser workspace.
 
-## Contents
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Contents
 
 - [Features](#features)
 - [Architecture & Tech Stack](#architecture--tech-stack)
@@ -21,7 +23,7 @@ Virtual Office (`virtualoffice`) is a local-first TypeScript web application tha
 - [Troubleshooting](#troubleshooting)
 - [Contributing & Support](#contributing--support)
 
-## Features
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Features
 
 - **Multi-provider orchestration**: Built-in Claude adapter (`@anthropic-ai/claude-agent-sdk`) plus automatic binary detection for Codex (`codex`), OpenCode (`opencode`), Antigravity (`agy`), and Gemini CLI (`gemini`), with automatic provider session synchronization every 30 seconds.
 - **Dual synchronized views**: Run conversations, approval cards, slash commands, model/mode/effort controls, and file or audio attachments in `/workspace`, or monitor animated agent desks and tool activity in the Three.js 3D studio at `/office` via `BroadcastChannel("virtual-office")`.
@@ -30,7 +32,7 @@ Virtual Office (`virtualoffice`) is a local-first TypeScript web application tha
 - **Office Media TV**: Play Spotify, YouTube / YouTube Music, or Apple Music embeds and save reusable media presets directly on the in-office screen.
 - **Local-first security**: Binds to `127.0.0.1` by default, validates `Host` and `Origin` headers on requests, and enforces a 32-byte hex auth token with constant-time comparison.
 
-## Architecture & Tech Stack
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Architecture & Tech Stack
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#c46d49", "primaryTextColor": "#fffaf4", "primaryBorderColor": "#c46d49", "lineColor": "#8c6b4f"}}}%%
@@ -58,15 +60,15 @@ Virtual Office is organized as an npm workspace with two packages:
 
 Further design documentation lives in [docs/architecture/api-contract.md](docs/architecture/api-contract.md), [docs/superpowers/specs](docs/superpowers/specs), and [docs/userstories](docs/userstories).
 
-## Prerequisites & Environment Variables
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Prerequisites & Environment Variables
 
-### Prerequisites
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Prerequisites
 
 - **Node.js `>=22.13`** (required by `package.json` and the built-in `node:sqlite` module).
 - **Native build tools (`g++`, `make`, `python3`)** if `node-pty` needs to compile on your platform during `npm ci`.
 - **Provider CLIs (optional)**: Claude runs via the bundled SDK (and uses `claude` for embedded terminal sessions). Install `codex`, `opencode`, `agy`, or `gemini` on your `PATH` to enable those providers.
 
-### Environment Variables
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Environment Variables
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
@@ -80,7 +82,7 @@ Further design documentation lives in [docs/architecture/api-contract.md](docs/a
 > [!IMPORTANT]
 > Never commit, paste into pull requests, or share screenshots containing the startup `?token=<token>` URL or `OFFICE_TOKEN` value.
 
-## Local Development Setup
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Local Development Setup
 
 Install locked workspace dependencies from the repository root:
 
@@ -96,7 +98,7 @@ npm start
 
 Open the startup URL printed in the terminal (for example, `http://127.0.0.1:4317/?token=<token>`).
 
-### Frontend Hot Reload
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Frontend Hot Reload
 
 Run the server and Vite dev server in two separate terminals:
 
@@ -112,7 +114,7 @@ npm run dev -w apps/web
 
 Open `http://localhost:5173/?token=<token>` using the token printed by Terminal 1.
 
-### Workspace Scripts
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Workspace Scripts
 
 | Command | Description |
 | :--- | :--- |
@@ -121,15 +123,15 @@ Open `http://localhost:5173/?token=<token>` using the token printed by Terminal 
 | `npm run typecheck` | Runs `tsc --noEmit` across `apps/server` and `apps/web` |
 | `npm test` | Runs Vitest suites in both `apps/server` and `apps/web` |
 
-## API Endpoints & Key Workflows
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">API Endpoints & Key Workflows
 
-### Client Routes
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Client Routes
 
 - `/` redirects to `/workspace` while preserving query parameters (`?token=...`).
 - `/workspace` opens the chat, sidebar, approvals, and embedded terminal interface (supports `?employee=<id>`).
 - `/office` opens the 3D Virtual Office view.
 
-### Authentication
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Authentication
 
 Protected `/api/*` endpoints require `Authorization: Bearer <token>`. WebSocket connections (`/ws`, `/ws/terminal/:employeeId`) and inline attachment downloads (`GET /api/attachments/:id`) accept `?token=<token>` or the `Authorization` header.
 
@@ -168,9 +170,9 @@ Protected `/api/*` endpoints require `Authorization: Bearer <token>`. WebSocket 
 
 See [docs/architecture/api-contract.md](docs/architecture/api-contract.md) for payload types and error codes.
 
-## Testing & Deployment
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Testing & Deployment
 
-### Running Tests and Type Checks
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Running Tests and Type Checks
 
 Run full type checks and Vitest suites across both workspaces:
 
@@ -185,7 +187,7 @@ Run a focused server test file:
 npm test -w apps/server -- test/http/api.test.ts
 ```
 
-### Running with Docker
+### <img src="docs/assets/vo-heading.svg" alt="" width="22">Running with Docker
 
 A multi-tool container image is defined in [Dockerfile](Dockerfile) (Node 24 slim with `@anthropic-ai/claude-code` and `@openai/codex` installed globally) alongside [docker-compose.yml](docker-compose.yml):
 
@@ -196,14 +198,14 @@ docker compose up --build
 > [!TIP]
 > [docker-compose.yml](docker-compose.yml) binds `127.0.0.1:4317`, mounts host provider config directories (`~/.claude`, `~/.codex`, `~/.gemini`, `~/.config/opencode`), and includes a host projects volume path (`/run/media/pumba/Proyects`). Update those volume mounts and optionally set `OFFICE_TOKEN` to match your environment before running `docker compose up`.
 
-## Troubleshooting
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Troubleshooting
 
 - **"Open the office using the link printed in the terminal."**: The web client requires the session token in the URL query string (`?token=<token>`) on first load ([App.tsx](apps/web/src/App.tsx)). Copy the full startup URL printed by the server.
 - **`403 forbidden_host` or `403 forbidden_origin`**: Requests must target `127.0.0.1:<port>` or `localhost:<port>`. When running Vite in dev mode, start the server with `OFFICE_DEV_ORIGIN=http://localhost:5173` ([security.ts](apps/server/src/http/security.ts)).
 - **A provider boss is unavailable**: Non-Claude bosses are enabled automatically only when their executable (`codex`, `opencode`, `agy`, or `gemini`) is found on `PATH` ([binary-availability.ts](apps/server/src/agents/binary-availability.ts)).
 - **`409 terminal_active` when sending a chat message**: Close the employee's embedded terminal session before resuming chat-driven turns so the two interfaces do not contend over the same provider session.
 
-## Contributing & Support
+## <img src="docs/assets/vo-heading.svg" alt="" width="28">Contributing & Support
 
 - **Maintainer**: [ronald32acunadev](https://github.com/ronald32acunadev)
 - **Bug Reports & Help**: Open an issue on the [GitHub issue tracker](https://github.com/ronald32acunadev/virtualoffice/issues).
